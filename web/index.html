@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>System Test</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>System Test</h1>
+            <p>IoT Validation Platform</p>
+        </div>
+
+        <div class="nav">
+            <div class="nav-item active" data-view="devices">Devices</div>
+            <div class="nav-item" data-view="testruns">Test Runs</div>
+            <div class="nav-item" data-view="reports">Reports</div>
+            <div class="nav-item" data-view="settings">Settings</div>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div id="devicesView">
+            <div class="header">
+                <div>
+                    <h2>Devices</h2>
+                    <p>Manage and test your devices</p>
+                </div>
+
+                <button class="add-btn" onclick="openModal()">
+                    + Add Device
+                </button>
+            </div>
+
+            <div id="emptyState" class="hero">
+                <div class="hero-icon">🧪</div>
+                <h3>No devices configured</h3>
+                <p>Add your first device to start testing.</p>
+
+                <button class="add-btn" onclick="openModal()">
+                    Add Device
+                </button>
+            </div>
+
+            <div id="deviceGrid" class="device-grid"></div>
+        </div>
+
+        <div id="deviceDetailView" class="hidden"></div>
+
+        <div id="settingsView" class="hidden">
+            <div class="header">
+                <div>
+                    <h2>System Settings</h2>
+                    <p>Manage your general platform configuration.</p>
+                </div>
+            </div>
+            <div class="section-card">
+                <p>This area will contain system settings and platform-wide controls.</p>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<div id="modalOverlay" class="modal-overlay">
+
+    <div class="modal">
+
+        <h3>Add Device</h3>
+
+        <div class="form-group">
+            <label>Device Type</label>
+            <select id="deviceType">
+                <option>TDC-X</option>
+                <option>TDC-E</option>
+                <option>SIM2000</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nickname</label>
+            <input id="nickname" placeholder="Production TDC-X">
+        </div>
+
+        <div class="form-group">
+            <label>IP Address</label>
+            <input id="ip" placeholder="192.168.1.10">
+        </div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input id="username" placeholder="admin">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input id="password" type="password">
+        </div>
+
+        <div class="modal-actions">
+            <button class="cancel-btn" onclick="closeModal()">
+                Cancel
+            </button>
+
+            <button class="save-btn" onclick="saveDevice()">
+                Save Device
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
